@@ -1,4 +1,4 @@
-# ScreenDreamer-Lite
+# Spectra
 
 A GUI agent + latent world model that trains **entirely on a CPU laptop**.
 Frozen encoders run once and cache every screenshot / instruction / UI element
