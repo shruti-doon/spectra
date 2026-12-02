@@ -1,0 +1,11 @@
+# Budget for the 5-seed experiment grid on a laptop (~2 min per policy run).
+batch_size: 64
+lr: 1.5e-3
+weight_decay: 0.01
+warmup: 50
+max_steps: 700
+epochs: 10
+patience: null     # no early stop: full cosine schedule, keep the best val checkpoint
+n_evals: 7
+wm_steps: 800
+value_steps: 300

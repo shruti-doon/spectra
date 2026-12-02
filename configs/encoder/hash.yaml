@@ -1,0 +1,4 @@
+# Download-free deterministic features: for tests and offline smoke runs only.
+name: hash
+image: hash
+text: hash

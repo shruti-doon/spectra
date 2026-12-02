@@ -1,0 +1,35 @@
+# ScreenDreamer-Lite — single Hydra entry point.
+#   python -m sdlite.main cmd=pipeline                      # generate -> cache -> train -> export
+#   python -m sdlite.main cmd=experiment experiments=[exp2] # one experiment, 5 seeds
+#   python -m sdlite.main cmd=cache encoder=clip            # CLIP/SigLIP + MiniLM cache
+defaults:
+  - data: synth
+  - encoder: hash
+  - model: policy
+  - train: default
+  - _self_
+
+cmd: pipeline          # generate | cache | train | experiment | export | pipeline
+seed: 0
+seeds: [0, 1, 2, 3, 4]
+experiments: [exp1, exp2, exp3, exp4, exp5, exp6, exp7]
+exp6_encoders: [clip, siglip]   # caches cache/<data>_<enc> are used if they exist
+threads: 0                      # torch intra-op threads, 0 = library default
+
+paths:
+  data_dir: data/${data.name}
+  cache_dir: cache/${data.name}_${encoder.name}
+  artifacts: artifacts/${data.name}_${encoder.name}
+  results: results/${data.name}_${encoder.name}
+  runs: runs
+
+tracking:
+  mlflow: true
+  uri: sqlite:///mlflow.db
+  experiment: screendreamer-lite
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  job:
+    chdir: false

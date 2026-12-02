@@ -1,0 +1,11 @@
+# ~0.95M parameters; 0.16 s / step (batch 64) on a 2-core laptop CPU. Used for multi-seed sweeps.
+d_model: 128
+n_layers: 3
+n_heads: 4
+dropout: 0.1
+unify: shared
+output: element
+use_screen: true
+use_crops: true
+use_grid: false
+wm_aux_weight: 0.0

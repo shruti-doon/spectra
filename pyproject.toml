@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdlite"
+version = "0.1.0"
+description = "ScreenDreamer-Lite: CPU-friendly GUI agent + latent world model"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy", "pillow", "torch", "hydra-core>=1.3", "omegaconf",
+]
+
+[project.optional-dependencies]
+encoders = ["transformers", "sentence-transformers", "open_clip_torch"]
+data = ["datasets", "huggingface_hub", "lxml"]
+track = ["mlflow"]
+deploy = ["onnx", "onnxruntime", "onnxscript", "fastapi", "uvicorn", "python-multipart", "gradio"]
+dev = ["pytest", "httpx", "matplotlib", "nbformat", "jupyter", "pandas"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sdlite = ["../../configs/**/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

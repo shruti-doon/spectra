@@ -1,0 +1,11 @@
+# Smoke-test budget: minutes for the full experiment grid on the small synthetic set.
+batch_size: 64
+lr: 1.0e-3
+weight_decay: 0.01
+warmup: 30
+max_steps: 300
+epochs: 5
+patience: null     # no early stop: full cosine schedule, keep the best val checkpoint
+n_evals: 5
+wm_steps: 300
+value_steps: 150

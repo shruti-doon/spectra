@@ -1,0 +1,10 @@
+.venv
+.hf_cache
+data
+cache
+runs
+mlruns
+mlflow.db
+outputs
+notebooks
+tests

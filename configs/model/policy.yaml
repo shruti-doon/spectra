@@ -1,0 +1,11 @@
+# ~1.9M parameters; 0.27 s / step (batch 64) on a 2-core laptop CPU.
+d_model: 192
+n_layers: 3
+n_heads: 4
+dropout: 0.1
+unify: shared        # shared | per_device | arg_tokens
+output: element      # element | coord
+use_screen: true
+use_crops: true
+use_grid: false
+wm_aux_weight: 0.0

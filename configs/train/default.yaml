@@ -1,0 +1,10 @@
+batch_size: 64
+lr: 1.0e-3
+weight_decay: 0.01
+warmup: 100
+max_steps: 1500      # fixed optimisation budget (comparable across data fractions)
+epochs: 20           # used only when max_steps is null
+patience: null     # no early stop: full cosine schedule, keep the best val checkpoint
+n_evals: 10
+wm_steps: 1500
+value_steps: 600
